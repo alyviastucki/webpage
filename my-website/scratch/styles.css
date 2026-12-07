@@ -1,0 +1,292 @@
+/* styles.css - written from scratch
+   Theme: chocolate milk bar. Dark cocoa wall, paper receipt, spiral notebook.
+   To change the main colors, edit the hex codes (like #3b2218) below. */
+
+body {
+  background-color: #3b2218;               /* cocoa brown wall (custom background color) */
+  color: #f6efe4;                          /* light text on the dark wall */
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 18px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+h1, h2, h3 {
+  font-family: "Caveat", "Brush Script MT", cursive;   /* handwritten look */
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+a {
+  color: #9fd0f0;                          /* milk-carton blue */
+  font-weight: 700;
+}
+
+a:hover {
+  color: #ffffff;
+}
+
+/* ---------- Top of the page ---------- */
+
+.header {
+  text-align: center;
+  padding: 44px 20px 20px;
+}
+
+.header h1 {
+  color: #f6efe4;
+  font-size: 4rem;
+  margin: 0;
+}
+
+.header p {
+  color: #e5cdb5;
+  margin: 6px auto 0;
+  max-width: 560px;
+}
+
+.nav {
+  text-align: center;
+  padding: 14px 16px 6px;
+}
+
+.nav a {
+  display: inline-block;
+  background-color: #f3e27a;               /* sticky-note yellow */
+  color: #3b2218;
+  font-family: "Caveat", cursive;
+  font-size: 1.4rem;
+  text-decoration: none;
+  padding: 4px 16px;
+  margin: 6px;
+  box-shadow: 2px 3px 0 #1e100a;
+  transform: rotate(-2deg);
+}
+
+.nav a:nth-child(even) {
+  transform: rotate(2deg);
+  background-color: #f2b5c4;               /* pink sticky note */
+}
+
+.nav a:hover {
+  background-color: #ffffff;
+}
+
+.content {
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.block {
+  margin: 56px 0;
+}
+
+.block h2 {
+  color: #f6efe4;
+  font-size: 2.6rem;
+  margin: 0 0 4px;
+}
+
+.block .note {
+  color: #e5cdb5;
+  margin: 0 0 20px;
+}
+
+/* ---------- Polaroid photo ---------- */
+
+.polaroid {
+  background-color: #ffffff;
+  color: #3b2218;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 14px 14px 10px;
+  box-shadow: 4px 6px 0 #1e100a;
+  transform: rotate(-2deg);
+  text-align: center;
+}
+
+.polaroid img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.polaroid p {
+  font-family: "Caveat", cursive;
+  font-size: 1.5rem;
+  margin: 8px 0 0;
+}
+
+/* ---------- Receipt ---------- */
+
+.receipt {
+  background-color: #fbfaf4;               /* receipt paper */
+  color: #2a1a12;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 26px 26px 20px;
+  box-shadow: 4px 6px 0 #1e100a;
+}
+
+.receipt h2 {
+  color: #2a1a12;
+  font-family: "Courier Prime", "Courier New", monospace;
+  font-size: 1.3rem;
+  text-align: center;
+  margin: 0;
+}
+
+.receipt .small {
+  font-size: 0.8rem;
+  text-align: center;
+  margin: 2px 0;
+}
+
+.receipt .dashes {
+  border: 0;
+  border-top: 2px dashed #2a1a12;
+  margin: 14px 0;
+}
+
+.receipt ol {
+  padding-left: 22px;
+  margin: 0;
+}
+
+.receipt ol > li {
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.receipt ul {
+  font-weight: 400;
+  font-size: 0.9rem;
+  margin: 2px 0 0;
+  padding-left: 18px;
+}
+
+.receipt .thanks {
+  text-align: center;
+  font-size: 0.85rem;
+  margin: 6px 0 0;
+}
+
+.barcode {
+  height: 38px;
+  margin-top: 10px;
+  background: repeating-linear-gradient(90deg,
+    #2a1a12 0, #2a1a12 2px, #fbfaf4 2px, #fbfaf4 4px,
+    #2a1a12 4px, #2a1a12 5px, #fbfaf4 5px, #fbfaf4 8px);
+}
+
+/* ---------- "On repeat" music player ---------- */
+
+.player {
+  background-color: #2a1a12;
+  border: 2px solid #9fd0f0;
+  border-radius: 14px;
+  padding: 18px;
+  max-width: 640px;
+  margin: 0 auto;
+}
+
+.player h3 {
+  color: #9fd0f0;
+  font-size: 2rem;
+  margin: 0 0 10px;
+}
+
+.video-box {
+  position: relative;
+  padding-bottom: 56.25%;                  /* keeps the 16:9 video shape */
+  height: 0;
+}
+
+.video-box iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: 8px;
+}
+
+/* ---------- Spiral notebook (holds the Tableau graph) ---------- */
+
+.notebook {
+  background-color: #fbfaf4;
+  color: #2a1a12;
+  border-radius: 6px;
+  padding: 34px 22px 20px;
+  position: relative;
+  box-shadow: 4px 6px 0 #1e100a;
+}
+
+.notebook::before {
+  /* the row of spiral rings along the top */
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 14px;
+  right: 14px;
+  height: 14px;
+  background: repeating-linear-gradient(90deg,
+    #8a8a8a 0, #8a8a8a 10px, transparent 10px, transparent 26px);
+  border-radius: 7px;
+}
+
+.notebook h3 {
+  color: #2a1a12;
+  font-size: 2rem;
+  margin: 0 0 6px;
+}
+
+.notebook p {
+  margin: 0 0 14px;
+}
+
+.tableau-box {
+  text-align: center;
+  overflow-x: auto;
+}
+
+/* ---------- App link card ---------- */
+
+.app-card {
+  background-color: #9fd0f0;               /* milk-carton blue */
+  color: #2a1a12;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 22px;
+  text-align: center;
+  border-radius: 6px;
+  box-shadow: 4px 6px 0 #1e100a;
+}
+
+.app-card h3 {
+  font-size: 2.2rem;
+  margin: 0 0 6px;
+}
+
+.app-card a {
+  display: inline-block;
+  background-color: #3b2218;
+  color: #f6efe4;
+  text-decoration: none;
+  padding: 10px 22px;
+  border-radius: 4px;
+}
+
+.app-card a:hover {
+  background-color: #7a4a35;
+}
+
+/* ---------- Footer ---------- */
+
+.footer {
+  text-align: center;
+  padding: 30px 16px 40px;
+  font-size: 0.9rem;
+}

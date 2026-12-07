@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Music Corner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ============ TOP OF PAGE ============ -->
+  <div class="header" id="top">
+    <h1>YOUR NAME's Music Corner</h1>
+    <p>Pull up a stool. Chocolate milk's on the house. Here's what's playing in my world.</p>
+  </div>
+
+  <!-- On-page anchors: each sticky note jumps down to a section on this page -->
+  <div class="nav">
+    <a href="#photo">my desk</a>
+    <a href="#receipt">the receipt</a>
+    <a href="#repeat">on repeat</a>
+    <a href="#notebook">the notebook</a>
+    <a href="#app">make a beat</a>
+    <a href="../index.html">back to my professional site</a>
+  </div>
+
+  <div class="content">
+
+    <!-- ============ PHOTO (your own image) ============ -->
+    <div class="block" id="photo">
+      <div class="polaroid">
+        <img src="../images/desk.jpg" alt="Picture of Liv">
+        <p>write a caption here</p>
+      </div>
+    </div>
+
+    <!-- ============ RECEIPT (ordered list with unordered lists inside) ============ -->
+    <div class="block" id="receipt">
+      <h2>the receipt</h2>
+      <p class="note">My top 3 songs right now, rung up like an order.</p>
+
+      <div class="receipt">
+        <h2>CHOCOLATE MILK BAR</h2>
+        <p class="small">Music Corner, Table 1</p>
+        <p class="small" id="order-date">Order date: loading...</p>
+        <hr class="dashes">
+
+        <ol>
+          <li>Lemon Glow
+            <ul>
+              <li>Artist: Beach House</li>
+              <li>Why I love it: escapism</li>
+              <li>Best time to play it: driving alone at night</li>
+            </ul>
+          </li>
+          <li>Solar Eclipse
+            <ul>
+              <li>Artist: Drake</li>
+              <li>Why I love it: won't get out of my head </li>
+              <li>Best time to play it: aura mogging</li>
+            </ul>
+          </li>
+          <li>Vienna
+            <ul>
+              <li>Artist: Billy Joel</li>
+              <li>Why I love it: nostalgic</li>
+              <li>Best time to play it: singing in my room</li>
+            </ul>
+          </li>
+        </ol>
+
+        <hr class="dashes">
+        <p class="small">DRINKING: chocolate milk, extra cold</p>
+        <p class="small">LISTENING TO: type your current song</p>
+        <p class="small">WORKING ON: type what you're working on</p>
+        <p class="thanks">THANK YOU, COME AGAIN</p>
+        <div class="barcode"></div>
+      </div>
+    </div>
+
+    <!-- ============ ON REPEAT (YouTube embed) ============ -->
+    <div class="block" id="repeat">
+      <h2>on repeat</h2>
+      <p class="note">The video I can't stop watching.</p>
+
+      <div class="player">
+        <h3>now playing</h3>
+        <div class="video-box">
+          <!-- STEP: replace VIDEO_ID below with the code from a YouTube link. https://youtu.be/_HH-xtTg8fE
+               Example: in youtube.com/watch?v=dQw4w9WgXcQ the code is dQw4w9WgXcQ.
+               Note: it will look blank on your computer, but works once the site is online. -->
+          <iframe src="https://www.youtube.com/embed/HH-xtTg8fE"
+                  title="YouTube video player"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ NOTEBOOK (Tableau graph) ============ -->
+    <div class="block" id="notebook">
+      <h2>the notebook</h2>
+      <p class="note">Music by the numbers.</p>
+
+      <div class="notebook">
+        <h3>chart of the day</h3>
+        <p>Click and hover over the graph to explore it.</p>
+        <div class="tableau-box">
+          <div class='tableauPlaceholder' id='viz1796676541498' style='position: relative'> <noscript><a href='#'><img alt='Spotify Star ' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;sp&#47;spotifytopsongs2020&#47;SpotifyStar&#47;1_rss.png' style='border: none' /></a></noscript><object class='tableauViz'  style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /> <param name='embed_code_version' value='3' /> <param name='site_root' value='' /><param name='name' value='spotifytopsongs2020&#47;SpotifyStar' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;sp&#47;spotifytopsongs2020&#47;SpotifyStar&#47;1.png' /> <param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='yes' /><param name='language' value='en-US' /></object></div>                <script type='text/javascript'>                    var divElement = document.getElementById('viz1796676541498');                    var vizElement = divElement.getElementsByTagName('object')[0];                    if ( divElement.offsetWidth > 800 ) { vizElement.style.width='1400px';vizElement.style.height='927px';} else if ( divElement.offsetWidth > 500 ) { vizElement.style.width='1400px';vizElement.style.height='927px';} else { vizElement.style.width='100%';vizElement.style.height='1527px';}                     var scriptElement = document.createElement('script');                    scriptElement.src = 'https://public.tableau.com/javascripts/api/viz_v1.js'
+          ; vizElement.parentNode.insertBefore(scriptElement, vizElement);                </script>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ APP ============ -->
+    <div class="block" id="app">
+      <div class="app-card">
+        <h3>make a beat</h3>
+        <p>I built a tiny drum machine with AI help. Click the squares and press play.</p>
+        <a href="app.html">open the beat maker</a>
+      </div>
+    </div>
+
+    <p><a href="#top">back to top</a></p>
+
+  </div>
+
+  <div class="footer">
+    <a href="../index.html">back to my professional site</a>
+  </div>
+<script>
+  function updateReceiptDate() {
+    var now = new Date();
+    var date = now.toLocaleDateString("en-US", { month: "2-digit", day: "2-digit", year: "numeric" });
+    var time = now.toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+    document.getElementById("order-date").textContent = "Order date: " + date + "  " + time;
+  }
+  updateReceiptDate();
+  setInterval(updateReceiptDate, 1000);
+</script>
+</body>
+</html>

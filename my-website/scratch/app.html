@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chocolate Milk Beat Maker</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body { background:#3b2218; color:#f6efe4; font-family:"Courier Prime","Courier New",monospace; margin:0; line-height:1.5; }
+  h1 { font-family:"Caveat",cursive; font-size:3.4rem; margin:0; text-align:center; padding-top:30px; }
+  .sub { text-align:center; color:#e5cdb5; margin:4px 16px 24px; }
+  .machine { background:#fbfaf4; color:#2a1a12; max-width:760px; margin:0 auto; padding:22px; box-shadow:4px 6px 0 #1e100a; }
+  .controls { display:flex; flex-wrap:wrap; gap:12px; align-items:center; margin-bottom:18px; }
+  button { font-family:inherit; font-size:1rem; cursor:pointer; border:2px solid #2a1a12; background:#fff; color:#2a1a12; padding:8px 14px; border-radius:4px; }
+  button:hover { background:#e9f3fb; }
+  button:focus-visible { outline:3px solid #2f7fb8; outline-offset:2px; }
+  .play { background:#3b2218; color:#fff; }
+  .play:hover { background:#7a4a35; }
+  .row { display:flex; align-items:center; gap:8px; margin:8px 0; }
+  .label { width:64px; font-weight:700; flex-shrink:0; }
+  .steps { display:grid; grid-template-columns:repeat(16,1fr); gap:4px; flex:1; }
+  .step { aspect-ratio:1; padding:0; border:2px solid #b9a898; background:#f1ebe0; border-radius:3px; }
+  .step.group { background:#e6dccb; }
+  .step.on { background:#7a4a35; border-color:#2a1a12; }
+  .step.now { outline:3px solid #2f7fb8; outline-offset:1px; }
+  .tempo { display:flex; align-items:center; gap:8px; }
+  .meter { margin-top:16px; font-size:0.9rem; }
+  .links { text-align:center; margin:26px 0 40px; }
+  a { color:#9fd0f0; font-weight:700; }
+  @media (max-width:560px) { .label { width:46px; font-size:0.8rem; } .steps { gap:2px; } }
+</style>
+</head>
+<body>
+
+<h1>Chocolate Milk Beat Maker</h1>
+<p class="sub">Click squares to build a beat, then press play.</p>
+
+<div class="machine">
+  <div class="controls">
+    <button class="play" id="play">Play</button>
+    <button id="clear">Clear</button>
+    <button id="chill">Preset: Chill</button>
+    <button id="boom">Preset: Boom Bap</button>
+    <label class="tempo">Tempo
+      <input type="range" id="tempo" min="60" max="160" value="90">
+      <span id="bpm">90</span> BPM
+    </label>
+  </div>
+
+  <div id="grid"></div>
+
+  <p class="meter" id="info">Tip: press Play first. Your browser needs a click before it will make sound.</p>
+</div>
+
+<p class="links"><a href="scratch.html">Back to my music page</a></p>
+
+<script>
+  var ROWS = ["Kick", "Snare", "Hat", "Bell"];
+  var STEPS = 16;
+
+  // pattern[row][step] is true when that square is on
+  var pattern = ROWS.map(function () { return new Array(STEPS).fill(false); });
+
+  var ctx = null;
+  var playing = false;
+  var current = 0;
+  var timer = null;
+
+  // ---------- Build the grid of squares ----------
+  var grid = document.getElementById("grid");
+  var cells = [];
+  ROWS.forEach(function (name, r) {
+    var row = document.createElement("div");
+    row.className = "row";
+    var label = document.createElement("div");
+    label.className = "label";
+    label.textContent = name;
+    row.appendChild(label);
+    var steps = document.createElement("div");
+    steps.className = "steps";
+    cells[r] = [];
+    for (var s = 0; s < STEPS; s++) {
+      (function (r, s) {
+        var b = document.createElement("button");
+        b.className = "step" + (Math.floor(s / 4) % 2 === 1 ? " group" : "");
+        b.setAttribute("aria-label", name + " step " + (s + 1));
+        b.setAttribute("aria-pressed", "false");
+        b.onclick = function () {
+          pattern[r][s] = !pattern[r][s];
+          draw();
+          if (pattern[r][s]) { startAudio(); hit(r); }   // preview the sound
+        };
+        steps.appendChild(b);
+        cells[r][s] = b;
+      })(r, s);
+    }
+    row.appendChild(steps);
+    grid.appendChild(row);
+  });
+
+  function draw() {
+    for (var r = 0; r < ROWS.length; r++) {
+      for (var s = 0; s < STEPS; s++) {
+        var c = cells[r][s];
+        c.classList.toggle("on", pattern[r][s]);
+        c.classList.toggle("now", playing && s === current);
+        c.setAttribute("aria-pressed", pattern[r][s]);
+      }
+    }
+  }
+
+  // ---------- Sounds (made with code, no audio files needed) ----------
+  function startAudio() {
+    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+    if (ctx.state === "suspended") ctx.resume();
+  }
+
+  function noise(duration) {
+    var len = Math.floor(ctx.sampleRate * duration);
+    var buf = ctx.createBuffer(1, len, ctx.sampleRate);
+    var data = buf.getChannelData(0);
+    for (var i = 0; i < len; i++) data[i] = Math.random() * 2 - 1;
+    var src = ctx.createBufferSource();
+    src.buffer = buf;
+    return src;
+  }
+
+  function hit(row) {
+    var t = ctx.currentTime;
+    var g = ctx.createGain();
+    g.connect(ctx.destination);
+
+    if (row === 0) {            // kick
+      var o = ctx.createOscillator();
+      o.frequency.setValueAtTime(150, t);
+      o.frequency.exponentialRampToValueAtTime(40, t + 0.15);
+      g.gain.setValueAtTime(0.9, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+      o.connect(g); o.start(t); o.stop(t + 0.3);
+    } else if (row === 1) {     // snare
+      var n = noise(0.2);
+      var f = ctx.createBiquadFilter();
+      f.type = "highpass"; f.frequency.value = 1500;
+      g.gain.setValueAtTime(0.5, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+      n.connect(f); f.connect(g); n.start(t);
+    } else if (row === 2) {     // hi-hat
+      var h = noise(0.08);
+      var hf = ctx.createBiquadFilter();
+      hf.type = "highpass"; hf.frequency.value = 7000;
+      g.gain.setValueAtTime(0.3, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+      h.connect(hf); hf.connect(g); h.start(t);
+    } else {                    // bell
+      var b = ctx.createOscillator();
+      b.type = "triangle";
+      b.frequency.value = 659;
+      g.gain.setValueAtTime(0.35, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + 0.6);
+      b.connect(g); b.start(t); b.stop(t + 0.6);
+    }
+  }
+
+  // ---------- Playing the loop ----------
+  function stepTime() {
+    var bpm = Number(document.getElementById("tempo").value);
+    return (60 / bpm / 4) * 1000;      // one square = a sixteenth note
+  }
+
+  function tick() {
+    draw();
+    for (var r = 0; r < ROWS.length; r++) {
+      if (pattern[r][current]) hit(r);
+    }
+    current = (current + 1) % STEPS;
+    timer = setTimeout(tick, stepTime());
+  }
+
+  function togglePlay() {
+    startAudio();
+    var btn = document.getElementById("play");
+    if (playing) {
+      playing = false;
+      clearTimeout(timer);
+      btn.textContent = "Play";
+      draw();
+    } else {
+      playing = true;
+      current = 0;
+      btn.textContent = "Stop";
+      tick();
+    }
+  }
+
+  // ---------- Buttons ----------
+  function setPattern(rows) {
+    for (var r = 0; r < ROWS.length; r++) {
+      for (var s = 0; s < STEPS; s++) pattern[r][s] = rows[r].indexOf(s) !== -1;
+    }
+    draw();
+  }
+
+  document.getElementById("play").onclick = togglePlay;
+  document.getElementById("clear").onclick = function () { setPattern([[], [], [], []]); };
+  document.getElementById("chill").onclick = function () {
+    setPattern([[0, 8, 10], [4, 12], [2, 6, 10, 14], [3, 11, 15]]);
+    document.getElementById("tempo").value = 80; document.getElementById("bpm").textContent = 80;
+  };
+  document.getElementById("boom").onclick = function () {
+    setPattern([[0, 3, 8, 11], [4, 12], [0, 2, 4, 6, 8, 10, 12, 14], [7, 15]]);
+    document.getElementById("tempo").value = 92; document.getElementById("bpm").textContent = 92;
+  };
+  document.getElementById("tempo").oninput = function () {
+    document.getElementById("bpm").textContent = this.value;
+  };
+
+  draw();
+</script>
+</body>
+</html>
